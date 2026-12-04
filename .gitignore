@@ -1,0 +1,19 @@
+# 本機筆記與開發工具的設定
+/CLAUDE.md
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# .NET（阿舍雲管理）
+bin/
+obj/
+
+# 打包的暫存（arthur-drive-manager\packaging\staging；產出的安裝檔在 dist\，上面已經忽略）
+staging/

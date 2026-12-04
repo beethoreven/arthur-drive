@@ -1,0 +1,12 @@
+[submodule "arthur-drive-host"]
+	path = arthur-drive-host
+	url = https://github.com/beethoreven/arthur-drive-host.git
+[submodule "arthur-drive-client"]
+	path = arthur-drive-client
+	url = https://github.com/beethoreven/arthur-drive-client.git
+[submodule "arthur-drive-manager"]
+	path = arthur-drive-manager
+	url = https://github.com/beethoreven/arthur-drive-manager.git
+[submodule "arthur-drive-web"]
+	path = arthur-drive-web
+	url = https://github.com/beethoreven/arthur-drive-web.git
