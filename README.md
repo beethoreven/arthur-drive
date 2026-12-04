@@ -176,6 +176,7 @@ tailscale funnel --bg --https=443 http://127.0.0.1:47422
 1. 用擁有者的帳號登入網頁：看得到雲端資料夾的全部內容，上傳、下載、預覽、建資料夾、改名、移動、刪除都試一次。
 2. 阿舍雲管理 →「檔案」：對一個資料夾按「分享…」，填另一個 Google 帳號、選「檢視」，複製連結傳給自己；用那個帳號登入，只看得到這個資料夾，不能上傳與刪除。改成「編輯」後可以上傳、覆蓋、刪除；被刪掉或蓋掉的舊檔進阿舍雲的垃圾桶。
 3. 對一個檔案按「建立公開連結…」，用沒登入的瀏覽器（無痕視窗）打開，只能看與下載。到「公開連結」停用它，再打開要被拒絕。
+   再對一個資料夾建立連結，權限選「編輯」、資料夾上限填小一點（例如 0.01 GB）：無痕視窗裡可以上傳與刪除；傳到超過上限時被拒絕並說明「這個資料夾的空間已滿」；到「垃圾桶」清掉刪除的檔案後又可以上傳。
 4. 在「分享」收回第 2 步的分享，對方的下一個動作要被拒絕；「紀錄」裡看得到這些登入、被拒絕、上傳、刪除。
 5. host 關掉雲端時打開網頁，要看到「阿舍雲現在不在線上」與平常的上線時段。手機瀏覽器也走一次第 1 步。
 
@@ -364,6 +365,7 @@ The public entrance is reachable by anyone on the internet: without signing in t
 1. Sign in to the web app with the owner's account: you see the whole cloud folder. Try uploading, downloading, previewing, creating a folder, renaming, moving and deleting once each.
 2. Manager → "檔案" (Files): press "分享…" (Share) on a folder, enter another Google account, choose "檢視" (view), and send yourself the link; signed in as that account you see only this folder and cannot upload or delete. After switching it to "編輯" (edit) it can upload, overwrite and delete; deleted or overwritten old files go to the arthur-drive trash.
 3. Press "建立公開連結…" (create public link) on a file and open it in a browser that is not signed in (a private window): it can only view and download. Disable it under "公開連結" (Public links); opening it again must be refused.
+   Then create a link for a folder with permission "編輯" (edit) and a small folder limit (for example 0.01 GB): in the private window you can upload and delete; going over the limit is refused with "這個資料夾的空間已滿" (this folder is full); after emptying the deleted files under "垃圾桶" (Trash) uploads work again.
 4. Revoke the share from step 2 under "分享" (Shares); the other account's next action must be refused. The sign-ins, refusals, uploads and deletions show up under "紀錄" (Activity log).
 5. Open the web app while the host's cloud is offline: it must say 「阿舍雲現在不在線上」 (arthur-drive is offline right now) along with the usual online hours. Do step 1 once on a phone browser too.
 
