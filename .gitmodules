@@ -9,4 +9,4 @@
 	url = https://github.com/beethoreven/arthur-drive-manager.git
 [submodule "arthur-drive-web"]
 	path = arthur-drive-web
-	url = https://github.com/beethoreven/arthur-drive-web.git
+	url = https://github.com/arthur-drive/arthur-drive-web.git
