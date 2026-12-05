@@ -1,7 +1,3 @@
-# 本機筆記與開發工具的設定
-/CLAUDE.md
-.claude/
-
 # Python
 __pycache__/
 *.py[cod]
@@ -17,3 +13,8 @@ obj/
 
 # 打包的暫存（arthur-drive-manager\packaging\staging；產出的安裝檔在 dist\，上面已經忽略）
 staging/
+
+# Claude Code 的本機檔案，不進版控。
+CLAUDE.md
+CLAUDE.local.md
+.claude/
