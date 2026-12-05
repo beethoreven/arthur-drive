@@ -35,7 +35,7 @@ host：tailscale serve ─▶ 阿舍雲服務 私人入口 127.0.0.1:47421 ─�
 host：Tailscale Funnel ─▶ 阿舍雲服務 公開入口 127.0.0.1:47422 ─┘
      ▲  https://<host 的名稱>.<tailnet>.ts.net（網際網路上任何人連得到）
      │    /api/…：程式，用金鑰（要在阿舍雲管理允許它從網際網路連）
-     │    其他：網頁，用 Google 登入或公開連結
+     │    其他：網頁，用 Google 登入或連結
      │
 任何裝置上你的程式（arthur_drive 模組或直接打 HTTP）
 你、被分享的人 ─ 網頁 https://<帳號>.github.io/…（靜態檔，檔案內容不經過 GitHub）
@@ -154,7 +154,7 @@ packaging\build_installer.bat
 
 - 你的 Google 帳號：你自己登入網頁用的 Gmail。用這個帳號登入的人看得到、改得到全部的檔案。
 - Google 用戶端 ID：第 7 步複製的。
-- 網頁的網址：第 6 步的網址。服務只接受這個來源的網頁呼叫公開入口（CORS），分享與公開連結的網址也從它組出來。
+- 網頁的網址：第 6 步的網址。服務只接受這個來源的網頁呼叫公開入口（CORS），分享與連結的網址也從它組出來。
 - 另外允許的網頁來源：在自己電腦上測網頁時填 `http://localhost:8000`（一行一個），平常不用填。
 
 改好按最下面的「儲存」。
@@ -167,7 +167,7 @@ packaging\build_installer.bat
 tailscale funnel --bg --https=443 http://127.0.0.1:47422
 ```
 
-第一次會印出一個網址，請你到 Tailscale 管理頁同意這台使用 Funnel，同意後再執行一次。（47422 是公開入口的預設埠號；改過的話，用「檢查」頁公開入口那一行提示的指令。）接著在阿舍雲管理 →「設定」勾「開啟公開入口（網頁、分享、公開連結）」並儲存，再到「檢查」按「重新檢查」：公開入口與網頁設定的項目都要通過（檢查會從這台電腦經過 Tailscale 連一次公開入口；網際網路上連不連得到，要用手機的行動網路打開網頁才算確認）。
+第一次會印出一個網址，請你到 Tailscale 管理頁同意這台使用 Funnel，同意後再執行一次。（47422 是公開入口的預設埠號；改過的話，用「檢查」頁公開入口那一行提示的指令。）接著在阿舍雲管理 →「設定」勾「開啟公開入口（網頁、分享、連結）」並儲存，再到「檢查」按「重新檢查」：公開入口與網頁設定的項目都要通過（檢查會從這台電腦經過 Tailscale 連一次公開入口；網際網路上連不連得到，要用手機的行動網路打開網頁才算確認）。
 
 公開入口是網際網路上任何人都連得到的網址：沒登入只看得到登入按鈕，登入了但你沒開給他的人看到「沒有權限」；程式要帶金鑰，而且要在「程式」頁允許從網際網路連。要整個關掉時，在「設定」取消勾選「開啟公開入口」就好（服務對所有網頁與程式的請求回「暫時不對外開放」；走私人入口的程式不受影響）；要連 Funnel 一起拿掉，執行 `tailscale funnel --https=443 off`。
 
@@ -175,7 +175,7 @@ tailscale funnel --bg --https=443 http://127.0.0.1:47422
 
 1. 用擁有者的帳號登入網頁：看得到雲端資料夾的全部內容，上傳、下載、預覽、建資料夾、改名、移動、刪除都試一次。
 2. 阿舍雲管理 →「檔案」：對一個資料夾按「分享…」，填另一個 Google 帳號、選「檢視」，複製連結傳給自己；用那個帳號登入，只看得到這個資料夾，不能上傳與刪除。改成「編輯」後可以上傳、覆蓋、刪除；被刪掉或蓋掉的舊檔進阿舍雲的垃圾桶。
-3. 對一個檔案按「建立公開連結…」，用沒登入的瀏覽器（無痕視窗）打開，只能看與下載。到「公開連結」停用它，再打開要被拒絕。
+3. 對一個檔案按「建立連結…」、選「公開」，用沒登入的瀏覽器（無痕視窗）打開，只能看與下載。到「連結」停用它，再打開要被拒絕。
    再對一個資料夾建立連結，權限選「編輯」、資料夾上限填小一點（例如 0.01 GB）：無痕視窗裡可以上傳與刪除；傳到超過上限時被拒絕並說明「這個資料夾的空間已滿」；到「垃圾桶」清掉刪除的檔案後又可以上傳。
 4. 在「分享」收回第 2 步的分享，對方的下一個動作要被拒絕；「紀錄」裡看得到這些登入、被拒絕、上傳、刪除。
 5. host 關掉雲端時打開網頁，要看到「阿舍雲現在不在線上」與平常的上線時段。手機瀏覽器也走一次第 1 步。
@@ -183,7 +183,7 @@ tailscale funnel --bg --https=443 http://127.0.0.1:47422
 #### Part E. 之後怎麼用
 
 - 你的程式照第 4 步的寫法存檔就好：host 醒著時直接送達；睡著時回 `queued`，等 host 回來後由下一次 `put`／`flush`、或一直開著的 `agent` 送出（見 [`arthur-drive-client`](arthur-drive-client) 的 README）。
-- 平常的管理（空間上限、清醒時段、垃圾桶、分享、公開連結、紀錄）都在阿舍雲管理裡做；服務也附了同樣功能的命令列指令，見 [`arthur-drive-host`](arthur-drive-host) 的 README。
+- 平常的管理（空間上限、清醒時段、垃圾桶、分享、連結、紀錄）都在阿舍雲管理裡做；服務也附了同樣功能的命令列指令，見 [`arthur-drive-host`](arthur-drive-host) 的 README。
 - 更新：重新做安裝檔、執行新的安裝檔，設定都會留著。網頁更新就是把新的檔案推到 GitHub Pages 的 repo（`js/config.js` 記得保留你的網址）。
 - 雲端資料夾所在的硬碟沒有備援，重要的東西要另外有一份。
 
@@ -224,7 +224,7 @@ host: tailscale serve ─▶ arthur-drive service private entrance 127.0.0.1:474
 host: Tailscale Funnel ─▶ arthur-drive service public entrance 127.0.0.1:47422 ─┘
      ▲  https://<host name>.<tailnet>.ts.net (anyone on the internet can reach it)
      │    /api/…: programs, with a key (the program must be allowed to connect from the internet in the manager)
-     │    everything else: the web app, with Google sign-in or a public link
+     │    everything else: the web app, with Google sign-in or a link
      │
 your program on any device (arthur_drive module or plain HTTP)
 you, people you share with ─ web app https://<account>.github.io/… (static files; file contents never pass through GitHub)
@@ -343,7 +343,7 @@ Manager → "設定" (Settings):
 
 - "你的 Google 帳號" (your Google account): the Gmail address you sign in to the web app with. Whoever signs in with this account can see and change every file.
 - "Google 用戶端 ID" (Google client ID): the one copied in step 7.
-- "網頁的網址" (web app address): the address from step 6. The service only lets web pages from this origin call the public entrance (CORS), and share and public link addresses are built from it.
+- "網頁的網址" (web app address): the address from step 6. The service only lets web pages from this origin call the public entrance (CORS), and share and link addresses are built from it.
 - "另外允許的網頁來源" (additional allowed web origins): `http://localhost:8000` while testing the web app on your own PC (one per line); normally empty.
 
 Then press "儲存" (Save) at the bottom.
@@ -356,7 +356,7 @@ In a terminal on the host:
 tailscale funnel --bg --https=443 http://127.0.0.1:47422
 ```
 
-The first time it prints an address asking you to allow Funnel for this machine in the Tailscale admin console; after allowing it, run the command again. (47422 is the public entrance's default port; if it was changed, use the command suggested on the public entrance line of the Checks page.) Then in the manager tick "開啟公開入口（網頁、分享、公開連結）" (open the public entrance) under Settings and save, and on Checks press "重新檢查" (check again): the public entrance and web settings items must pass (the check connects to the public entrance once from this PC through Tailscale; whether it is reachable from the internet is only confirmed by opening the web app over a phone's mobile data).
+The first time it prints an address asking you to allow Funnel for this machine in the Tailscale admin console; after allowing it, run the command again. (47422 is the public entrance's default port; if it was changed, use the command suggested on the public entrance line of the Checks page.) Then in the manager tick "開啟公開入口（網頁、分享、連結）" (open the public entrance) under Settings and save, and on Checks press "重新檢查" (check again): the public entrance and web settings items must pass (the check connects to the public entrance once from this PC through Tailscale; whether it is reachable from the internet is only confirmed by opening the web app over a phone's mobile data).
 
 The public entrance is reachable by anyone on the internet: without signing in they only see the sign-in button, and people you haven't shared anything with see "no permission"; programs need a key and must be allowed to connect from the internet on the Programs page. To shut it entirely, untick "開啟公開入口" under Settings (the service answers every web and program request with "temporarily closed"; programs using the private entrance are unaffected); to remove Funnel as well, run `tailscale funnel --https=443 off`.
 
@@ -364,7 +364,7 @@ The public entrance is reachable by anyone on the internet: without signing in t
 
 1. Sign in to the web app with the owner's account: you see the whole cloud folder. Try uploading, downloading, previewing, creating a folder, renaming, moving and deleting once each.
 2. Manager → "檔案" (Files): press "分享…" (Share) on a folder, enter another Google account, choose "檢視" (view), and send yourself the link; signed in as that account you see only this folder and cannot upload or delete. After switching it to "編輯" (edit) it can upload, overwrite and delete; deleted or overwritten old files go to the arthur-drive trash.
-3. Press "建立公開連結…" (create public link) on a file and open it in a browser that is not signed in (a private window): it can only view and download. Disable it under "公開連結" (Public links); opening it again must be refused.
+3. Press "建立連結…" (create link) on a file and choose "公開" (public), then open it in a browser that is not signed in (a private window): it can only view and download. Disable it under "連結" (Links); opening it again must be refused.
    Then create a link for a folder with permission "編輯" (edit) and a small folder limit (for example 0.01 GB): in the private window you can upload and delete; going over the limit is refused with "這個資料夾的空間已滿" (this folder is full); after emptying the deleted files under "垃圾桶" (Trash) uploads work again.
 4. Revoke the share from step 2 under "分享" (Shares); the other account's next action must be refused. The sign-ins, refusals, uploads and deletions show up under "紀錄" (Activity log).
 5. Open the web app while the host's cloud is offline: it must say 「阿舍雲現在不在線上」 (arthur-drive is offline right now) along with the usual online hours. Do step 1 once on a phone browser too.
@@ -372,6 +372,6 @@ The public entrance is reachable by anyone on the internet: without signing in t
 #### Part E. Day-to-day use
 
 - Your programs just save the way step 4 shows: delivered directly while the host is awake; while it sleeps they get `queued`, and the next `put`/`flush`, or an always-running `agent`, delivers once the host is back (see the [`arthur-drive-client`](arthur-drive-client) README).
-- Everyday management (storage quota, awake schedule, trash, shares, public links, activity log) happens in the manager; the service also has command-line equivalents, described in the [`arthur-drive-host`](arthur-drive-host) README.
+- Everyday management (storage quota, awake schedule, trash, shares, links, activity log) happens in the manager; the service also has command-line equivalents, described in the [`arthur-drive-host`](arthur-drive-host) README.
 - Upgrading: rebuild the installer and run the new one; settings are kept. Updating the web app means pushing the new files to the GitHub Pages repo (keep your address in `js/config.js`).
 - The disk holding the cloud folder has no redundancy; keep a separate copy of anything important.
