@@ -10,3 +10,9 @@
 [submodule "arthur-drive-web"]
 	path = arthur-drive-web
 	url = https://github.com/arthur-drive/arthur-drive-web.git
+[submodule "arthur-drive-dart"]
+	path = arthur-drive-dart
+	url = https://github.com/beethoreven/arthur-drive-dart.git
+[submodule "arthur-drive-app"]
+	path = arthur-drive-app
+	url = https://github.com/beethoreven/arthur-drive-app.git

@@ -14,13 +14,16 @@
 | 阿舍雲管理 | [`arthur-drive-manager`](arthur-drive-manager) | Windows 原生 App 與它的安裝檔：登入 Windows 後把服務帶起來並看顧它，所有管理畫面都在這裡 |
 | 網頁 | [`arthur-drive-web`](arthur-drive-web) | 放在 GitHub Pages 的靜態網頁：用 Google 帳號登入、瀏覽、上傳、下載、預覽；被分享的人看到「與我共用」 |
 | 用戶端模組 | [`arthur-drive-client`](arthur-drive-client) | 給你的程式 `import` 的 Python 套件（只用標準函式庫），附命令列工具 |
+| App | [`arthur-drive-app`](arthur-drive-app) | 阿舍雲端硬碟 App（Android、Windows、Mac，Flutter）：功能跟網頁一樣，上傳下載可以接續、在背景繼續；手機上點阿舍雲的網址直接打開 App |
+| Dart 用戶端 | [`arthur-drive-dart`](arthur-drive-dart) | App 用的純 Dart 套件：登入、清單、續傳上傳與下載、傳輸佇列 |
+| 網域根目錄 | [`arthur-drive.github.io`](arthur-drive.github.io) | 只放 Android App Links 的驗證檔 `/.well-known/assetlinks.json` |
 
 掛載成磁碟機排在第四階段，還沒做。雲端硬碟的實際內容放在另一個資料夾（位置在第一次啟動時自己選），不進版控。
 
 ### 使用方式
 
 - 每個子系統各自建置與測試，指令見各自 README 的架設 SOP。
-- `arthur-drive-host` 的端對端測試會用到旁邊的 `arthur-drive-client`（`requirements-dev.txt` 裡用 `-e ../arthur-drive-client` 裝進來）；`arthur-drive-manager` 做安裝檔時會重新打包旁邊的 `arthur-drive-host`。所以這幾個資料夾要放在同一層。
+- `arthur-drive-host` 的端對端測試會用到旁邊的 `arthur-drive-client`（`requirements-dev.txt` 裡用 `-e ../arthur-drive-client` 裝進來）；`arthur-drive-manager` 做安裝檔時會重新打包旁邊的 `arthur-drive-host`。所以這幾個資料夾要放在同一層。`arthur-drive-app` 用路徑引用旁邊的 `arthur-drive-dart`。
 
 ### 上線 SOP
 
@@ -203,13 +206,16 @@ This folder is the outer shell of the project and is not deployed itself. The su
 | arthur-drive manager | [`arthur-drive-manager`](arthur-drive-manager) | A native Windows app and its installer: after you sign in to Windows it brings up the service and watches it; every management screen lives here |
 | Web app | [`arthur-drive-web`](arthur-drive-web) | A static site on GitHub Pages: sign in with Google, browse, upload, download, preview; people you share with see "Shared with me" |
 | Client module | [`arthur-drive-client`](arthur-drive-client) | A Python package for your programs to `import` (standard library only), with a command-line tool |
+| App | [`arthur-drive-app`](arthur-drive-app) | The Arthur Drive app (Android, Windows, Mac; Flutter): what the web app does, with resumable uploads and downloads that continue in the background; tapping an arthur-drive URL on a phone opens the app |
+| Dart client | [`arthur-drive-dart`](arthur-drive-dart) | The pure Dart package the app uses: sign-in, listings, resumable uploads and downloads, a transfer queue |
+| Domain root | [`arthur-drive.github.io`](arthur-drive.github.io) | Holds only the Android App Links file `/.well-known/assetlinks.json` |
 
 Mounting the drive as a disk is planned for phase 4 and not done yet. The actual contents of the cloud drive live in a separate folder (chosen on the first start) that is not under version control.
 
 ### Usage
 
 - Each subsystem is built and tested on its own; the commands are in the Setup Guide of each README.
-- The end-to-end tests of `arthur-drive-host` use the neighboring `arthur-drive-client` (installed through `-e ../arthur-drive-client` in `requirements-dev.txt`), and building the `arthur-drive-manager` installer repackages the neighboring `arthur-drive-host`. So these folders must sit side by side.
+- The end-to-end tests of `arthur-drive-host` use the neighboring `arthur-drive-client` (installed through `-e ../arthur-drive-client` in `requirements-dev.txt`), and building the `arthur-drive-manager` installer repackages the neighboring `arthur-drive-host`. So these folders must sit side by side. `arthur-drive-app` refers to the neighboring `arthur-drive-dart` by path.
 
 ### Setup Guide
 
