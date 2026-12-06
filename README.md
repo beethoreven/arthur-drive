@@ -188,7 +188,7 @@ tailscale funnel --bg --https=443 http://127.0.0.1:47422
 - 你的程式照第 4 步的寫法存檔就好：host 醒著時直接送達；睡著時回 `queued`，等 host 回來後由下一次 `put`／`flush`、或一直開著的 `agent` 送出（見 [`arthur-drive-client`](arthur-drive-client) 的 README）。
 - 平常的管理（空間上限、清醒時段、垃圾桶、分享、連結、紀錄）都在阿舍雲管理裡做；服務也附了同樣功能的命令列指令，見 [`arthur-drive-host`](arthur-drive-host) 的 README。
 - 更新：重新做安裝檔、執行新的安裝檔，設定都會留著。網頁更新就是把新的檔案推到 GitHub Pages 的 repo（`js/config.js` 記得保留你的網址）。
-- 雲端資料夾所在的硬碟沒有備援，重要的東西要另外有一份。
+- 雲端資料夾所在的硬碟沒有備援：在阿舍雲管理的「備份」頁打開備份（預設關閉），定期把改過的檔案複製到另一顆硬碟。
 
 ---
 
@@ -380,4 +380,4 @@ The public entrance is reachable by anyone on the internet: without signing in t
 - Your programs just save the way step 4 shows: delivered directly while the host is awake; while it sleeps they get `queued`, and the next `put`/`flush`, or an always-running `agent`, delivers once the host is back (see the [`arthur-drive-client`](arthur-drive-client) README).
 - Everyday management (storage quota, awake schedule, trash, shares, links, activity log) happens in the manager; the service also has command-line equivalents, described in the [`arthur-drive-host`](arthur-drive-host) README.
 - Upgrading: rebuild the installer and run the new one; settings are kept. Updating the web app means pushing the new files to the GitHub Pages repo (keep your address in `js/config.js`).
-- The disk holding the cloud folder has no redundancy; keep a separate copy of anything important.
+- The disk holding the cloud folder has no redundancy: turn on the backup on the manager's Backup page (off by default) to copy changed files to another disk on a schedule.
