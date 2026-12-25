@@ -105,7 +105,7 @@ packaging\build_installer.bat
 **4. 建立程式的金鑰，在另一台裝置上設定用戶端**
 
 1. 阿舍雲管理 →「程式」→「新增程式…」：取個名字（例如 `diary`），它能讀寫的範圍預設是雲端資料夾裡的 `apps\diary`。金鑰只顯示這一次，先複製起來。
-2. 走公開入口的話：在「程式」頁選這個程式，按「允許從網際網路連」。拿到金鑰的人在任何地方都能讀寫這個資料夾，金鑰要收好；外流時按「換金鑰…」。
+2. 走公開入口的話：在「程式」頁選這個程式，按「允許從網際網路連」，並設它的空間上限（一定要設）。拿到金鑰的人在任何地方都能讀寫這個資料夾，金鑰要收好；外流時按「換金鑰…」。
 3. Python 的程式：裝置需要 Python 3.9 以上。把 `arthur-drive-client` 資料夾複製過去，安裝並設定（macOS／Linux 上把 `python` 換成 `python3`；走私人入口的話網址後面加 `:8443`）：
 
    ```powershell
@@ -297,7 +297,7 @@ Programs have two routes; pick one:
 **4. Create a program key and set up the client on another device**
 
 1. Manager → "程式" (Programs) → "新增程式…" (add program): give it a name (e.g. `diary`); by default it can read and write `apps\diary` inside the cloud folder. The key is shown only this once, so copy it.
-2. For the public entrance: on the Programs page, select the program and press "允許從網際網路連" (allow from the internet). Anyone holding the key can then read and write that folder from anywhere, so keep it safe; if it leaks, press "換金鑰…" (replace key).
+2. For the public entrance: on the Programs page, select the program, press "允許從網際網路連" (allow from the internet) and set its space limit (required). Anyone holding the key can then read and write that folder from anywhere, so keep it safe; if it leaks, press "換金鑰…" (replace key).
 3. Python programs: the device needs Python 3.9 or later. Copy the `arthur-drive-client` folder there, install and configure it (on macOS/Linux use `python3` instead of `python`; for the private entrance add `:8443` to the address):
 
    ```powershell
