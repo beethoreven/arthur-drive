@@ -16,6 +16,7 @@
 | 用戶端模組 | [`arthur-drive-client`](arthur-drive-client) | 給你的程式 `import` 的 Python 套件（只用標準函式庫），附命令列工具 |
 | App | [`arthur-drive-app`](arthur-drive-app) | 阿舍雲端硬碟 App（Android、Windows、Mac，Flutter）：功能跟網頁一樣，上傳下載可以接續、在背景繼續；手機上點阿舍雲的網址直接打開 App |
 | Dart 用戶端 | [`arthur-drive-dart`](arthur-drive-dart) | App 用的純 Dart 套件：登入、清單、續傳上傳與下載、傳輸佇列 |
+| 操作測試 | [`arthur-drive-playwright`](arthur-drive-playwright) | 用 Playwright 在真的瀏覽器裡操作網頁、呼叫服務的公開入口；測試計畫與規格對照表的工具也在這裡。規格在 [`spec/SPEC.md`](spec/SPEC.md) |
 | 網域根目錄 | [`arthur-drive.github.io`](arthur-drive.github.io) | 只放 Android App Links 的驗證檔 `/.well-known/assetlinks.json` |
 
 掛載成磁碟機排在第四階段，還沒做。雲端硬碟的實際內容放在另一個資料夾（位置在第一次啟動時自己選），不進版控。
@@ -208,6 +209,7 @@ This folder is the outer shell of the project and is not deployed itself. The su
 | Client module | [`arthur-drive-client`](arthur-drive-client) | A Python package for your programs to `import` (standard library only), with a command-line tool |
 | App | [`arthur-drive-app`](arthur-drive-app) | The Arthur Drive app (Android, Windows, Mac; Flutter): what the web app does, with resumable uploads and downloads that continue in the background; tapping an arthur-drive URL on a phone opens the app |
 | Dart client | [`arthur-drive-dart`](arthur-drive-dart) | The pure Dart package the app uses: sign-in, listings, resumable uploads and downloads, a transfer queue |
+| End-to-end tests | [`arthur-drive-playwright`](arthur-drive-playwright) | Playwright tests that drive the web app in a real browser and call the service's public entrance, with the test plan and the requirement report tools. The specification is in [`spec/SPEC.md`](spec/SPEC.md) |
 | Domain root | [`arthur-drive.github.io`](arthur-drive.github.io) | Holds only the Android App Links file `/.well-known/assetlinks.json` |
 
 Mounting the drive as a disk is planned for phase 4 and not done yet. The actual contents of the cloud drive live in a separate folder (chosen on the first start) that is not under version control.

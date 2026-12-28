@@ -19,3 +19,6 @@
 [submodule "arthur-drive.github.io"]
 	path = arthur-drive.github.io
 	url = https://github.com/arthur-drive/arthur-drive.github.io.git
+[submodule "arthur-drive-playwright"]
+	path = arthur-drive-playwright
+	url = https://github.com/beethoreven/arthur-drive-playwright.git
