@@ -18,6 +18,3 @@ staging/
 CLAUDE.md
 CLAUDE.local.md
 .claude/
-
-# 每次測試後產生的對照表（tools/test_report.mjs）
-test_report.md
